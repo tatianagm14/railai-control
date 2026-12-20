@@ -1,0 +1,12 @@
+services:
+  railai:
+    build: .
+    ports:
+      - "8000:8000"
+      - "8501:8501"
+    env_file:
+      - .env
+    volumes:
+      - ./storage:/app/storage
+      - ./knowledge:/app/knowledge
+    restart: unless-stopped
